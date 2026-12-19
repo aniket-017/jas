@@ -15,7 +15,7 @@ export default function Contact() {
             <p className="mb-9 mt-5 max-w-[440px] text-[16px] leading-relaxed text-muted">
               Tell us about your business problem and we&apos;ll tell you honestly whether — and how — we can help.
             </p>
-            <Button href="mailto:contact@jasdigitaltechnologies.com" variant="navy" icon="mail">
+            <Button href="mailto:info@jasdigitaltechnologies.com" variant="navy" icon="mail">
               Email us
             </Button>
           </div>
@@ -35,6 +35,23 @@ export default function Contact() {
                   PL-546, Sector 28, PCNTDA, Nigdi, Pradhikaran, P.C.N.T., Nigdi, Pune City, Pune – 411044, Maharashtra,
                   India
                 </p>
+              </div>
+            </div>
+
+            <div className="relative flex gap-4">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-brand-500">
+                <Icon name="mail" className="h-[18px] w-[18px]" />
+              </span>
+              <div>
+                <div className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-400">
+                  Email
+                </div>
+                <a
+                  href="mailto:info@jasdigitaltechnologies.com"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-medium text-white transition-colors duration-200 hover:text-brand-500"
+                >
+                  info@jasdigitaltechnologies.com
+                </a>
               </div>
             </div>
 
