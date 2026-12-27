@@ -9,6 +9,8 @@ const links = [
 ]
 
 export default function Header() {
+  // On sub-pages (e.g. /privacy-policy) section links must point back to the home page.
+  const base = typeof window !== 'undefined' && window.location.pathname !== '/' ? '/' : ''
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
@@ -60,7 +62,7 @@ export default function Header() {
     >
       <div className="mx-auto flex h-[76px] max-w-site items-center justify-between px-5 md:px-8">
         <a
-          href="#top"
+          href={base + '#top'}
           aria-label="JAS Digital Technologies — home"
           onClick={() => setOpen(false)}
           className="transition-opacity duration-200 hover:opacity-80"
@@ -72,7 +74,7 @@ export default function Header() {
           {links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={base + link.href}
               aria-current={active === link.id ? 'true' : undefined}
               className={`relative py-1.5 text-[14.5px] font-semibold transition-colors duration-200 ${
                 active === link.id ? 'text-brand-600' : 'text-navy-900 hover:text-brand-600'
@@ -89,7 +91,7 @@ export default function Header() {
         </nav>
 
         <a
-          href="#contact"
+          href={base + '#contact'}
           className="clip-cta hidden items-center gap-2 bg-navy-900 px-5 py-[11px] text-[13.5px] font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-brand-600 nav:inline-flex"
         >
           Start a project
@@ -127,7 +129,7 @@ export default function Header() {
           {links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={base + link.href}
               className="flex items-center justify-between border-b border-line/70 py-3.5 text-base font-semibold text-navy-900"
               onClick={() => setOpen(false)}
             >
@@ -136,7 +138,7 @@ export default function Header() {
             </a>
           ))}
           <a
-            href="#contact"
+            href={base + '#contact'}
             className="clip-cta mt-4 inline-flex w-fit items-center bg-navy-900 px-5 py-[13px] text-sm font-semibold text-white"
             onClick={() => setOpen(false)}
           >
